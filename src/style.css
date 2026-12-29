@@ -1,0 +1,344 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f4f7fb;
+  font-synthesis: none;
+  --ink: #172033;
+  --muted: #667085;
+  --surface: #ffffff;
+  --line: #d8e0ec;
+  --primary: #5b5ce2;
+  --primary-dark: #4546c7;
+  --confirmed: #16865b;
+  --unclear: #c46b12;
+  --missing: #cf3d4b;
+  --shadow: 0 18px 45px rgba(30, 42, 72, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(91, 92, 226, 0.16), transparent 28rem),
+    radial-gradient(circle at 92% 20%, rgba(37, 180, 174, 0.11), transparent 24rem),
+    #f4f7fb;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(91, 92, 226, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91, 92, 226, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, black, transparent 72%);
+}
+
+main {
+  position: relative;
+  width: min(760px, calc(100% - 32px));
+  margin: 42px auto;
+  padding: 44px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(216, 224, 236, 0.9);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary), #29b8b1, #f1a54a);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 8px;
+  color: #111827;
+  font-size: clamp(2.1rem, 8vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+h1 + p {
+  max-width: 620px;
+  margin-bottom: 26px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+h2 {
+  margin: 34px 0 14px;
+  color: #1f2937;
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  margin: 26px 0 10px;
+  color: #374151;
+  font-size: 1.05rem;
+}
+
+textarea,
+input,
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fbfcfe;
+  color: var(--ink);
+  font: inherit;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+textarea {
+  display: block;
+  min-height: 138px;
+  padding: 14px 15px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+input,
+select {
+  padding: 10px 12px;
+}
+
+textarea:hover,
+input:hover,
+select:hover {
+  border-color: #aebbd0;
+}
+
+textarea:focus,
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(91, 92, 226, 0.14);
+}
+
+textarea::placeholder,
+input::placeholder {
+  color: #98a2b3;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 12px 8px 0 0;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 7px 18px rgba(91, 92, 226, 0.22);
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--primary-dark);
+  box-shadow: 0 9px 22px rgba(91, 92, 226, 0.28);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(91, 92, 226, 0.28);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+  box-shadow: none;
+}
+
+button.plain {
+  background: #eef1f6;
+  color: #344054;
+  box-shadow: none;
+}
+
+button.plain:hover:not(:disabled) {
+  background: #e3e8f0;
+  box-shadow: none;
+}
+
+small {
+  display: block;
+  margin-top: 10px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+small + h2,
+blockquote + h2,
+button + small {
+  margin-top: 30px;
+}
+
+blockquote {
+  margin: 0;
+  padding: 16px 18px;
+  overflow-wrap: anywhere;
+  border: 1px solid #dce3ef;
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  background: #f7f9fc;
+  color: #344054;
+  white-space: pre-wrap;
+  line-height: 1.65;
+}
+
+q {
+  display: block;
+  margin: 2px 0;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: #f5f7fb;
+  color: #475467;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.item {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 14px 16px;
+  border: 1px solid #e1e6ef;
+  border-left: 5px solid;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(30, 42, 72, 0.055);
+}
+
+.item.Confirmed {
+  border-left-color: var(--confirmed);
+}
+
+.item.Unclear {
+  border-left-color: var(--unclear);
+}
+
+.item.Missing {
+  border-left-color: var(--missing);
+}
+
+.item select {
+  max-width: 170px;
+  font-weight: 700;
+}
+
+.item.Confirmed select {
+  color: #116b49;
+}
+
+.item.Unclear select {
+  color: #9a4f0b;
+}
+
+.item.Missing select {
+  color: #b02c39;
+}
+
+ul {
+  margin: 10px 0 0;
+  padding-left: 22px;
+  color: #475467;
+  line-height: 1.65;
+}
+
+section {
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 1px solid #e6eaf1;
+}
+
+section h2 {
+  margin-top: 0;
+}
+
+section textarea {
+  min-height: 240px;
+  background: #fbfcfe;
+}
+
+section:nth-of-type(2) textarea {
+  min-height: 210px;
+}
+
+@media (min-width: 680px) {
+  .item {
+    grid-template-columns: 170px 1fr;
+  }
+
+  .item q,
+  .item small {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 679px) {
+  main {
+    width: min(100% - 20px, 760px);
+    margin: 10px auto;
+    padding: 28px 20px;
+    border-radius: 18px;
+  }
+
+  h1 {
+    font-size: 2.35rem;
+  }
+
+  h1 + p {
+    font-size: 0.98rem;
+  }
+
+  button {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .item {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
