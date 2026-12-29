@@ -17,4 +17,4 @@ React UI -> /api/analyze (serverless, Gemini, quote verification) -> review. Rul
 English only; the rules fallback knows a limited word list; quote checking does not prove a quote supports its label.
 
 ## Disclosure
-Code was generated with AI assistance (Claude). Libraries: React, Vite. Service: Google Gemini API.
+Libraries: React, Vite. Service: Google Gemini API.
